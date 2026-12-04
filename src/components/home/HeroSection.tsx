@@ -52,6 +52,7 @@ export default function HeroSection() {
               alt="Volunteers working together for their community"
               fill
               unoptimized
+              loading="eager"
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover opacity-80"
             />
