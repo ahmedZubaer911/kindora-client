@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -37,6 +36,25 @@ export default function LoginPage() {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "http://localhost:3000/",
+      });
+
+      console.log("Google login response:", result);
+
+      if (result.error) {
+        console.error("Google login error:", result.error);
+        toast.error(result.error.message || "Google login failed.");
+      }
+    } catch (error) {
+      console.error("Google login exception:", error);
+      toast.error("Something went wrong with Google login.");
     }
   };
 
@@ -107,6 +125,21 @@ export default function LoginPage() {
             {isLoading ? "Signing In..." : "Sign In"}
           </button>
         </form>
+
+        <div className="my-5 flex items-center gap-3">
+          <div className="h-px flex-1 bg-gray-200 dark:bg-[#49604d]" />
+          <span className="text-sm text-gray-400">OR</span>
+          <div className="h-px flex-1 bg-gray-200 dark:bg-[#49604d]" />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleGoogleLogin}
+          className="flex w-full items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-[#49604d] dark:bg-[#223328] dark:text-white dark:hover:bg-[#2b4032]"
+        >
+          <span className="text-lg font-bold">G</span>
+          Continue with Google
+        </button>
 
         <p className="mt-6 text-center text-sm text-gray-500 dark:text-[#b0beb1]">
           Don&apos;t have an account?{" "}
