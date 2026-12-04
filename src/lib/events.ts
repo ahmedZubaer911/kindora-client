@@ -1,4 +1,6 @@
 
+import { authClient } from "@/lib/auth-client";
+
 export interface Event {
   _id: string;
   title: string;
@@ -15,6 +17,16 @@ interface EventsResponse {
   count: number;
   events: Event[];
 }
+
+export interface NewEvent {
+  title: string;
+  description: string;
+  eventType: string;
+  thumbnail: string;
+  location: string;
+  eventDate: string;
+}
+
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -38,4 +50,35 @@ export async function getUpcomingEvents(): Promise<Event[]> {
   }
 
   return data.events;
+}
+
+export async function createEvent(eventData: NewEvent) {
+  if (!API_URL) {
+    throw new Error("Backend API URL is not configured.");
+  }
+
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error(
+      error?.message || "Please log in to create an event."
+    );
+  }
+
+  const response = await fetch(`${API_URL}/api/events`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${data.token}`,
+    },
+    body: JSON.stringify(eventData),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to create event.");
+  }
+
+  return result;
 }

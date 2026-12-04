@@ -228,49 +228,23 @@ export default function Navbar() {
         {menuOpen && (
           <div className="border-t border-[#e5e9e2] py-4 dark:border-[#34483a] lg:hidden">
             <div className="flex flex-col gap-2">
-              <Link
-                href="/events"
-                onClick={closeMenus}
-                className="rounded-lg px-3 py-3 text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
-              >
-                Upcoming Events
-              </Link>
-
-              {/* Theme Toggle */}
-              <button
-                onClick={toggleTheme}
-                className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
-              >
-                <>
-                  <span>
-                    {mounted ? (resolvedTheme === "dark" ? "☀️" : "🌙") : "🌙"}
-                  </span>
-
-                  {mounted
-                    ? resolvedTheme === "dark"
-                      ? "Switch to Light Mode"
-                      : "Switch to Dark Mode"
-                    : "Switch to Dark Mode"}
-                </>
-              </button>
-
               {isPending ? (
                 <div className="mx-3 h-9 animate-pulse rounded-lg bg-[#e9eee7] dark:bg-[#34483a]" />
               ) : user ? (
                 <>
-                  {/* Mobile Profile */}
-                  <div className="flex items-center gap-3 border-t border-[#e5e9e2] px-3 py-4 dark:border-[#34483a]">
+                  {/* Mobile Profile - First Item */}
+                  <div className="flex items-center gap-3 border-b border-[#e5e9e2] px-3 py-4 dark:border-[#34483a]">
                     {user.image ? (
                       <Image
                         src={user.image}
                         alt={user.name || "Profile"}
-                        width={40}
-                        height={40}
+                        width={44}
+                        height={44}
                         unoptimized
-                        className="h-10 w-10 rounded-full object-cover"
+                        className="h-11 w-11 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#315c43] font-semibold text-white">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#315c43] font-semibold text-white">
                         {user.name?.charAt(0).toUpperCase() || "U"}
                       </div>
                     )}
@@ -279,13 +253,43 @@ export default function Navbar() {
                       <p className="truncate text-sm font-semibold text-[#315c43] dark:text-[#e5eee5]">
                         {user.name || "My Account"}
                       </p>
-
                       <p className="truncate text-xs text-gray-500 dark:text-[#a6b8a8]">
                         {user.email}
                       </p>
                     </div>
                   </div>
 
+                  {/* Upcoming Events */}
+                  <Link
+                    href="/events"
+                    onClick={closeMenus}
+                    className="rounded-lg px-3 py-3 text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
+                  >
+                    Upcoming Events
+                  </Link>
+
+                  {/* Theme Toggle */}
+                  <button
+                    onClick={toggleTheme}
+                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
+                  >
+                    <span>
+                      {mounted
+                        ? resolvedTheme === "dark"
+                          ? "☀️"
+                          : "🌙"
+                        : "🌙"}
+                    </span>
+                    {mounted
+                      ? resolvedTheme === "dark"
+                        ? "Switch to Light Mode"
+                        : "Switch to Dark Mode"
+                      : "Switch to Dark Mode"}
+                  </button>
+
+                  <div className="my-1 border-t border-[#e5e9e2] dark:border-[#34483a]" />
+
+                  {/* User Options */}
                   <Link
                     href="/events/create"
                     onClick={closeMenus}
@@ -318,23 +322,52 @@ export default function Navbar() {
                   </button>
                 </>
               ) : (
-                <div className="flex gap-3 border-t border-[#e5e9e2] pt-4 dark:border-[#34483a]">
+                <>
+                  {/* Logged-out Navigation */}
                   <Link
-                    href="/login"
+                    href="/events"
                     onClick={closeMenus}
-                    className="flex-1 rounded-lg border border-[#315c43] px-4 py-2.5 text-center text-sm font-medium text-[#315c43] hover:bg-[#e9eee7] dark:border-[#6f9471] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
+                    className="rounded-lg px-3 py-3 text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
                   >
-                    Login
+                    Upcoming Events
                   </Link>
 
-                  <Link
-                    href="/register"
-                    onClick={closeMenus}
-                    className="flex-1 rounded-lg bg-[#315c43] px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-[#244832]"
+                  <button
+                    onClick={toggleTheme}
+                    className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
                   >
-                    Register
-                  </Link>
-                </div>
+                    <span>
+                      {mounted
+                        ? resolvedTheme === "dark"
+                          ? "☀️"
+                          : "🌙"
+                        : "🌙"}
+                    </span>
+                    {mounted
+                      ? resolvedTheme === "dark"
+                        ? "Switch to Light Mode"
+                        : "Switch to Dark Mode"
+                      : "Switch to Dark Mode"}
+                  </button>
+
+                  <div className="flex gap-3 border-t border-[#e5e9e2] pt-4 dark:border-[#34483a]">
+                    <Link
+                      href="/login"
+                      onClick={closeMenus}
+                      className="flex-1 rounded-lg border border-[#315c43] px-4 py-2.5 text-center text-sm font-medium text-[#315c43] hover:bg-[#e9eee7] dark:border-[#6f9471] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
+                    >
+                      Login
+                    </Link>
+
+                    <Link
+                      href="/register"
+                      onClick={closeMenus}
+                      className="flex-1 rounded-lg bg-[#315c43] px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-[#244832]"
+                    >
+                      Register
+                    </Link>
+                  </div>
+                </>
               )}
             </div>
           </div>
