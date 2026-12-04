@@ -26,6 +26,13 @@ export interface NewEvent {
   eventDate: string;
 }
 
+export interface CommunityStats {
+  totalEvents: number;
+  totalParticipants: number;
+  upcomingEvents: number;
+  completedEvents: number;
+}
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function getUpcomingEvents(): Promise<Event[]> {
@@ -234,7 +241,7 @@ export async function getJoinedEvents(): Promise<Event[]> {
   return result.events;
 }
 
-// Fetch the latest 6 upcoming events for the homepage
+// GET: Fetch the latest 6 upcoming events
 export async function getLatestEvents(): Promise<Event[]> {
   if (!API_URL) {
     throw new Error("Backend API URL is not configured.");
@@ -251,4 +258,23 @@ export async function getLatestEvents(): Promise<Event[]> {
   }
 
   return result.events;
+}
+
+// GET: Fetch community impact statistics
+export async function getCommunityStats(): Promise<CommunityStats> {
+  if (!API_URL) {
+    throw new Error("Backend API URL is not configured.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/stats`, {
+    cache: "no-store",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error("Failed to fetch community statistics.");
+  }
+
+  return result.stats;
 }

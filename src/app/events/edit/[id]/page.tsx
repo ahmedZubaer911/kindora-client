@@ -38,6 +38,7 @@ export default function EditEventPage() {
   const { data: session, isPending } = authClient.useSession();
 
   const [formData, setFormData] = useState<NewEvent>(emptyForm);
+  const [originalData, setOriginalData] = useState<NewEvent | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -60,14 +61,17 @@ export default function EditEventPage() {
           return;
         }
 
-        setFormData({
+        const eventData: NewEvent = {
           title: event.title,
           description: event.description,
           eventType: event.eventType,
           thumbnail: event.thumbnail,
           location: event.location,
           eventDate: toLocalDateTime(event.eventDate),
-        });
+        };
+
+        setFormData(eventData);
+        setOriginalData(eventData);
       } catch (error) {
         toast.error(
           error instanceof Error ? error.message : "Failed to load event.",
@@ -96,6 +100,19 @@ export default function EditEventPage() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (originalData) {
+      const hasChanges = Object.keys(originalData).some(
+        (key) =>
+          formData[key as keyof NewEvent] !==
+          originalData[key as keyof NewEvent],
+      );
+
+      if (!hasChanges) {
+        toast.info("No changes were made to this event.");
+        return;
+      }
+    }
 
     if (new Date(formData.eventDate) <= new Date()) {
       toast.error("Please select a future event date.");

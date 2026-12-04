@@ -1,3 +1,4 @@
+import CommunityImpact from "@/components/home/CommunityImpact";
 import FeaturesSection from "@/components/home/FeaturesSection";
 import GallerySection from "@/components/home/GallerySection";
 import HeroSection from "@/components/home/HeroSection";
@@ -9,6 +10,7 @@ export default function Home() {
     <>
       <HeroSection />
       <LatestEvents />
+      <CommunityImpact />
       <FeaturesSection />
       <GallerySection />
       <NewsletterSection />
