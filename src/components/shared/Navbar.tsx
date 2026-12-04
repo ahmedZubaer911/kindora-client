@@ -154,6 +154,13 @@ export default function Navbar() {
                         {user.email}
                       </p>
                     </div>
+                    <Link
+                      href="/profile"
+                      onClick={closeMenus}
+                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#34483a]"
+                    >
+                      My Profile
+                    </Link>
 
                     <Link
                       href="/events/create"
@@ -290,6 +297,14 @@ export default function Navbar() {
                   <div className="my-1 border-t border-[#e5e9e2] dark:border-[#34483a]" />
 
                   {/* User Options */}
+                  <Link
+                    href="/profile"
+                    onClick={closeMenus}
+                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
+                  >
+                    My Profile
+                  </Link>
+
                   <Link
                     href="/events/create"
                     onClick={closeMenus}
