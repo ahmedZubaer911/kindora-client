@@ -107,7 +107,7 @@ export default function JoinedEventsPage() {
 
                   <Link
                     href={`/events/${event._id}`}
-                    className="inline-block pt-2 font-semibold text-primary hover:underline"
+                    className="pt-2 flex justify-center rounded-lg border border-[#315c43] px-5 py-2.5 text-sm font-semibold text-[#315c43] transition hover:bg-[#e9eee7] dark:border-[#8eae91] dark:text-[#b7d2b8] dark:hover:bg-[#26392d]"
                   >
                     View Details →
                   </Link>

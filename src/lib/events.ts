@@ -233,3 +233,22 @@ export async function getJoinedEvents(): Promise<Event[]> {
 
   return result.events;
 }
+
+// Fetch the latest 6 upcoming events for the homepage
+export async function getLatestEvents(): Promise<Event[]> {
+  if (!API_URL) {
+    throw new Error("Backend API URL is not configured.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/latest`, {
+    cache: "no-store",
+  });
+
+  const result: EventsResponse = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error("Failed to fetch latest events.");
+  }
+
+  return result.events;
+}
