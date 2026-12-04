@@ -164,7 +164,7 @@ export default function Navbar() {
                     </Link>
 
                     <Link
-                      href="/my-events"
+                      href="/manage-events"
                       onClick={closeMenus}
                       className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#34483a]"
                     >
@@ -299,7 +299,7 @@ export default function Navbar() {
                   </Link>
 
                   <Link
-                    href="/my-events"
+                    href="/manage-events"
                     onClick={closeMenus}
                     className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
                   >

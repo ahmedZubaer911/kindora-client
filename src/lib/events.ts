@@ -1,4 +1,3 @@
-
 import { authClient } from "@/lib/auth-client";
 
 export interface Event {
@@ -26,7 +25,6 @@ export interface NewEvent {
   location: string;
   eventDate: string;
 }
-
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -60,9 +58,7 @@ export async function createEvent(eventData: NewEvent) {
   const { data, error } = await authClient.token();
 
   if (error || !data?.token) {
-    throw new Error(
-      error?.message || "Please log in to create an event."
-    );
+    throw new Error(error?.message || "Please log in to create an event.");
   }
 
   const response = await fetch(`${API_URL}/api/events`, {
@@ -78,6 +74,92 @@ export async function createEvent(eventData: NewEvent) {
 
   if (!response.ok || !result.success) {
     throw new Error(result.message || "Failed to create event.");
+  }
+
+  return result;
+}
+
+// GET: Fetch events created by the logged-in user
+export async function getMyEvents(): Promise<Event[]> {
+  if (!API_URL) {
+    throw new Error("Backend API URL is not configured.");
+  }
+
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error("Please log in to view your events.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/mine`, {
+    headers: {
+      Authorization: `Bearer ${data.token}`,
+    },
+    cache: "no-store",
+  });
+
+  const result: EventsResponse = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error("Failed to fetch your events.");
+  }
+
+  return result.events;
+}
+
+// PUT: Update an existing event
+export async function updateEvent(id: string, eventData: NewEvent) {
+  if (!API_URL) {
+    throw new Error("Backend API URL is not configured.");
+  }
+
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error("Please log in to update an event.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${data.token}`,
+    },
+    body: JSON.stringify(eventData),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to update event.");
+  }
+
+  return result;
+}
+
+// DELETE: Delete an existing event
+export async function deleteEvent(id: string) {
+  if (!API_URL) {
+    throw new Error("Backend API URL is not configured.");
+  }
+
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error("Please log in to delete an event.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${data.token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to delete event.");
   }
 
   return result;
