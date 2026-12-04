@@ -1,4 +1,5 @@
 import FeaturesSection from "@/components/home/FeaturesSection";
+import GallerySection from "@/components/home/GallerySection";
 import HeroSection from "@/components/home/HeroSection";
 import LatestEvents from "@/components/home/LatestEvents";
 
@@ -8,6 +9,7 @@ export default function Home() {
       <HeroSection />
       <LatestEvents />
       <FeaturesSection />
+      <GallerySection />
     </>
   )
 }
