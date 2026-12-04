@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { authClient } from "@/lib/auth-client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 
 export default function Navbar() {
@@ -15,6 +15,12 @@ export default function Navbar() {
   const user = session?.user;
 
   const { resolvedTheme, setTheme } = useTheme();
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -37,14 +43,13 @@ export default function Navbar() {
         {/* Main Navbar */}
         <div className="flex items-center justify-between py-4">
           {/* Logo */}
-
           <Link
             href="/"
             onClick={closeMenus}
             className="group flex items-center gap-3"
           >
-            {/* Botanical logo mark */}
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e9eee7] transition duration-300 group-hover:scale-105 dark:hover:bg-[#26392d]">
+            {/* Botanical Logo */}
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e9eee7] transition duration-300 group-hover:scale-105 dark:bg-[#26392d]">
               <svg
                 viewBox="0 0 48 48"
                 className="h-8 w-8"
@@ -70,9 +75,9 @@ export default function Navbar() {
               </svg>
             </div>
 
-            {/* Brand name and tagline */}
+            {/* Brand Name */}
             <div className="flex flex-col">
-              <span className="font-(family-name:--font-playfair) text-2xl font-semibold tracking-tight text-[#315c43] dark:text-gray-500">
+              <span className="font-(family-name:--font-playfair) text-2xl font-semibold tracking-tight text-[#315c43] dark:text-[#e5eee5]">
                 Kindora<span className="text-[#c69b59]">.</span>
               </span>
 
@@ -83,25 +88,35 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden items-center gap-8 lg:flex">
             <Link
               href="/events"
-              className="text-sm font-medium text-[#405448] transition hover:text-[#315c43] dark:text-[#d1dfd2]"
+              className="text-sm font-medium text-[#405448] transition hover:text-[#315c43] dark:text-[#d1dfd2] dark:hover:text-white"
             >
               Upcoming Events
             </Link>
           </div>
 
-          {/* Desktop Authentication */}
-          <div className="hidden items-center gap-3 md:flex">
+          {/* Desktop Authentication and Theme */}
+          <div className="hidden items-center gap-3 lg:flex">
+            {/* Theme Toggle - Always Visible */}
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              title="Toggle theme"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e9e2] text-lg transition hover:bg-[#e9eee7] dark:border-[#49604d] dark:hover:bg-[#26392d]"
+            >
+              {mounted ? (resolvedTheme === "dark" ? "☀️" : "🌙") : "🌙"}
+            </button>
+
             {isPending ? (
-              <div className="h-9 w-20 animate-pulse rounded-lg bg-[#e9eee7] dark:hover:bg-[#26392d]" />
+              <div className="h-9 w-20 animate-pulse rounded-lg bg-[#e9eee7] dark:bg-[#34483a]" />
             ) : user ? (
               <div className="relative">
                 <button
                   onClick={() => setProfileOpen(!profileOpen)}
                   aria-expanded={profileOpen}
-                  className="flex items-center gap-2 rounded-full border border-[#e5e9e2] p-1 pr-3 transition hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                  className="flex items-center gap-2 rounded-full border border-[#e5e9e2] p-1 pr-3 transition hover:bg-[#e9eee7] dark:border-[#49604d] dark:hover:bg-[#26392d]"
                 >
                   {user.image ? (
                     <Image
@@ -118,19 +133,24 @@ export default function Navbar() {
                     </div>
                   )}
 
-                  <span className="max-w-28 truncate text-sm font-medium text-[#315c43]">
+                  <span className="max-w-28 truncate text-sm font-medium text-[#315c43] dark:text-[#e5eee5]">
                     {user.name || "My Account"}
                   </span>
-                  <span className="text-xs text-[#68766c] dark:text-[#a6b8a8]">▼</span>
+
+                  <span className="text-xs text-[#68766c] dark:text-[#a6b8a8]">
+                    ▼
+                  </span>
                 </button>
 
+                {/* Profile Dropdown */}
                 {profileOpen && (
-                  <div className="absolute right-0 mt-3 w-56 rounded-xl border border-[#e5e9e2] bg-white p-2 shadow-lg dark:hover:bg-[#26392d]">
-                    <div className="border-b border-[#e5e9e2] px-3 py-2">
-                      <p className="truncate text-sm font-semibold text-[#315c43] dark:hover:bg-[#26392d]">
+                  <div className="absolute right-0 mt-3 w-56 rounded-xl border border-[#e5e9e2] bg-white p-2 shadow-lg dark:border-[#49604d] dark:bg-[#223328]">
+                    <div className="border-b border-[#e5e9e2] px-3 py-2 dark:border-[#49604d]">
+                      <p className="truncate text-sm font-semibold text-[#315c43] dark:text-[#e5eee5]">
                         {user.name}
                       </p>
-                      <p className="truncate text-xs text-gray-500">
+
+                      <p className="truncate text-xs text-gray-500 dark:text-[#a6b8a8]">
                         {user.email}
                       </p>
                     </div>
@@ -138,7 +158,7 @@ export default function Navbar() {
                     <Link
                       href="/events/create"
                       onClick={closeMenus}
-                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#34483a]"
                     >
                       Create Event
                     </Link>
@@ -146,7 +166,7 @@ export default function Navbar() {
                     <Link
                       href="/my-events"
                       onClick={closeMenus}
-                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#34483a]"
                     >
                       Manage Events
                     </Link>
@@ -154,14 +174,14 @@ export default function Navbar() {
                     <Link
                       href="/joined-events"
                       onClick={closeMenus}
-                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                      className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#34483a]"
                     >
                       Joined Events
                     </Link>
 
                     <button
                       onClick={handleLogout}
-                      className="mt-1 w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                      className="mt-1 w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
                     >
                       Logout
                     </button>
@@ -170,17 +190,9 @@ export default function Navbar() {
               </div>
             ) : (
               <>
-                <button
-                  onClick={toggleTheme}
-                  aria-label="Toggle theme"
-                  title="Toggle theme"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e5e9e2] text-lg transition hover:bg-[#e9eee7] dark:border-[#34483a] dark:hover:bg-[#26392d]"
-                >
-                  {resolvedTheme === "dark" ? "☀️" : "🌙"}
-                </button>
                 <Link
                   href="/login"
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-[#315c43] transition hover:bg-[#e9eee7] dark:hover:bg-[#26392d] dark:text-white"
+                  className="rounded-lg px-4 py-2 text-sm font-medium text-[#315c43] transition hover:bg-[#e9eee7] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
                 >
                   Login
                 </Link>
@@ -195,14 +207,14 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile and Tablet Hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={
               menuOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={menuOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e5e9e2] text-[#315c43] transition hover:bg-[#e9eee7] dark:hover:bg-[#26392d] dark:text-gray-400 md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e5e9e2] text-[#315c43] transition hover:bg-[#e9eee7] dark:border-[#49604d] dark:text-[#e5eee5] dark:hover:bg-[#26392d] lg:hidden"
           >
             {menuOpen ? (
               <span className="text-2xl leading-none">×</span>
@@ -212,9 +224,9 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Navigation Menu */}
+        {/* Mobile and Tablet Navigation */}
         {menuOpen && (
-          <div className="border-t border-[#e5e9e2] py-4 md:hidden">
+          <div className="border-t border-[#e5e9e2] py-4 dark:border-[#34483a] lg:hidden">
             <div className="flex flex-col gap-2">
               <Link
                 href="/events"
@@ -223,21 +235,31 @@ export default function Navbar() {
               >
                 Upcoming Events
               </Link>
+
+              {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#e5eee5] dark:hover:bg-[#26392d] md:hidden"
+                className="flex items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-[#405448] hover:bg-[#e9eee7] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
               >
-                <span>{resolvedTheme === "dark" ? "☀️" : "🌙"}</span>
-                {resolvedTheme === "dark"
-                  ? "Switch to Light Mode"
-                  : "Switch to Dark Mode"}
+                <>
+                  <span>
+                    {mounted ? (resolvedTheme === "dark" ? "☀️" : "🌙") : "🌙"}
+                  </span>
+
+                  {mounted
+                    ? resolvedTheme === "dark"
+                      ? "Switch to Light Mode"
+                      : "Switch to Dark Mode"
+                    : "Switch to Dark Mode"}
+                </>
               </button>
 
               {isPending ? (
-                <div className="mx-3 h-9 animate-pulse rounded-lg bg-[#e9eee7] dark:hover:bg-[#26392d]" />
+                <div className="mx-3 h-9 animate-pulse rounded-lg bg-[#e9eee7] dark:bg-[#34483a]" />
               ) : user ? (
                 <>
-                  <div className="flex items-center gap-3 border-t border-[#e5e9e2] px-3 py-4">
+                  {/* Mobile Profile */}
+                  <div className="flex items-center gap-3 border-t border-[#e5e9e2] px-3 py-4 dark:border-[#34483a]">
                     {user.image ? (
                       <Image
                         src={user.image}
@@ -254,10 +276,11 @@ export default function Navbar() {
                     )}
 
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#315c43]">
+                      <p className="truncate text-sm font-semibold text-[#315c43] dark:text-[#e5eee5]">
                         {user.name || "My Account"}
                       </p>
-                      <p className="truncate text-xs text-gray-500">
+
+                      <p className="truncate text-xs text-gray-500 dark:text-[#a6b8a8]">
                         {user.email}
                       </p>
                     </div>
@@ -266,7 +289,7 @@ export default function Navbar() {
                   <Link
                     href="/events/create"
                     onClick={closeMenus}
-                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
                   >
                     Create Event
                   </Link>
@@ -274,7 +297,7 @@ export default function Navbar() {
                   <Link
                     href="/my-events"
                     onClick={closeMenus}
-                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
                   >
                     Manage Events
                   </Link>
@@ -282,24 +305,24 @@ export default function Navbar() {
                   <Link
                     href="/joined-events"
                     onClick={closeMenus}
-                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:hover:bg-[#26392d]"
+                    className="rounded-lg px-3 py-3 text-sm text-gray-700 hover:bg-[#e9eee7] dark:text-[#d1dfd2] dark:hover:bg-[#26392d]"
                   >
                     Joined Events
                   </Link>
 
                   <button
                     onClick={handleLogout}
-                    className="rounded-lg px-3 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                    className="rounded-lg px-3 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
                   >
                     Logout
                   </button>
                 </>
               ) : (
-                <div className="flex gap-3 border-t border-[#e5e9e2] pt-4">
+                <div className="flex gap-3 border-t border-[#e5e9e2] pt-4 dark:border-[#34483a]">
                   <Link
                     href="/login"
                     onClick={closeMenus}
-                    className="flex-1 rounded-lg border border-[#315c43] px-4 py-2.5 text-center text-sm font-medium text-[#315c43] hover:bg-[#e9eee7] dark:hover:bg-[#26392d] dark:text-white"
+                    className="flex-1 rounded-lg border border-[#315c43] px-4 py-2.5 text-center text-sm font-medium text-[#315c43] hover:bg-[#e9eee7] dark:border-[#6f9471] dark:text-[#e5eee5] dark:hover:bg-[#26392d]"
                   >
                     Login
                   </Link>
