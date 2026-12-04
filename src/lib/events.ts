@@ -164,3 +164,72 @@ export async function deleteEvent(id: string) {
 
   return result;
 }
+
+// Fetch a single event by ID
+export async function getEventById(id: string): Promise<Event> {
+  if (!API_URL) throw new Error("Backend API URL is not configured.");
+
+  const response = await fetch(`${API_URL}/api/events/${id}`, {
+    cache: "no-store",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to fetch event.");
+  }
+
+  return result.event;
+}
+
+// Join an event
+export async function joinEvent(id: string) {
+  if (!API_URL) throw new Error("Backend API URL is not configured.");
+
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error("Please log in to join this event.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/${id}/join`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${data.token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to join event.");
+  }
+
+  return result;
+}
+
+// Fetch events joined by the logged-in user
+export async function getJoinedEvents(): Promise<Event[]> {
+  if (!API_URL) throw new Error("Backend API URL is not configured.");
+
+  const { data, error } = await authClient.token();
+
+  if (error || !data?.token) {
+    throw new Error("Please log in to view joined events.");
+  }
+
+  const response = await fetch(`${API_URL}/api/events/joined`, {
+    headers: {
+      Authorization: `Bearer ${data.token}`,
+    },
+    cache: "no-store",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Failed to fetch joined events.");
+  }
+
+  return result.events;
+}
