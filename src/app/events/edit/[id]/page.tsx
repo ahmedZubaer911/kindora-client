@@ -133,7 +133,12 @@ export default function EditEventPage() {
     try {
       setIsSubmitting(true);
 
-      await updateEvent(eventId, formData);
+      const updatedEventData = {
+        ...formData,
+        eventDate: new Date(formData.eventDate).toISOString(),
+      };
+
+      await updateEvent(eventId, updatedEventData);
 
       toast.success("Event updated successfully!");
       router.push("/manage-events");

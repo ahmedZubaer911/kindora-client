@@ -54,7 +54,12 @@ export default function CreateEventPage() {
     try {
       setIsSubmitting(true);
 
-      await createEvent(formData);
+      const eventData = {
+        ...formData,
+        eventDate: new Date(formData.eventDate).toISOString(),
+      };
+
+      await createEvent(eventData);
 
       toast.success("Your event has been created successfully!");
       setFormData(initialForm);
