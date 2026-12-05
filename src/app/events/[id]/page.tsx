@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -35,9 +34,7 @@ export default function EventDetailsPage() {
 
         if (session?.user) {
           const joinedEvents = await getJoinedEvents();
-          setHasJoined(
-            joinedEvents.some((item) => item._id === eventId),
-          );
+          setHasJoined(joinedEvents.some((item) => item._id === eventId));
         }
       } catch (error) {
         toast.error(
@@ -55,8 +52,7 @@ export default function EventDetailsPage() {
 
   const handleJoin = async () => {
     if (!session) {
-      toast.error("Please log in to join this event.");
-      router.push("/login");
+      router.push(`/login?callbackUrl=${encodeURIComponent(`/events/${eventId}`)}`);
       return;
     }
 

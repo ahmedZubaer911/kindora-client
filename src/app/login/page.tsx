@@ -15,15 +15,27 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const getRedirectTo = () => {
+    const params = new URLSearchParams(window.location.search);
+    const callbackUrl = params.get("callbackUrl");
+
+    return callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
+      ? callbackUrl
+      : "/";
+  };
+
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const redirectTo = getRedirectTo();
+
     setIsLoading(true);
 
     try {
       const { error } = await authClient.signIn.email({
         email,
         password,
-        callbackURL: "/",
+        callbackURL: redirectTo,
       });
 
       if (error) {
@@ -32,14 +44,6 @@ export default function LoginPage() {
       }
 
       toast.success("Welcome back!");
-      const params = new URLSearchParams(window.location.search);
-      const callbackUrl = params.get("callbackUrl");
-
-      const redirectTo =
-        callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
-          ? callbackUrl
-          : "/";
-
       router.push(redirectTo);
       router.refresh();
     } catch {
@@ -51,16 +55,13 @@ export default function LoginPage() {
 
   const handleGoogleLogin = async () => {
     try {
-      const result = await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "http://localhost:3000/",
+        callbackURL: getRedirectTo(),
       });
 
-      console.log("Google login response:", result);
-
-      if (result.error) {
-        console.error("Google login error:", result.error);
-        toast.error(result.error.message || "Google login failed.");
+      if (error) {
+        toast.error(error.message || "Google login failed.");
       }
     } catch (error) {
       console.error("Google login exception:", error);
@@ -72,7 +73,7 @@ export default function LoginPage() {
     try {
       const { error } = await authClient.signIn.social({
         provider: "github",
-        callbackURL: "/",
+        callbackURL: getRedirectTo(),
       });
 
       if (error) {
@@ -83,7 +84,6 @@ export default function LoginPage() {
       toast.error("Something went wrong with GitHub login.");
     }
   };
-
   return (
     <section className="flex min-h-screen items-center justify-center bg-[#faf9f6] px-5 py-16 dark:bg-[#17251c]">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-lg dark:bg-[#223328] sm:p-10">

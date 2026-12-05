@@ -22,6 +22,8 @@ export default function CreateEventPage() {
   const [formData, setFormData] = useState<NewEvent>(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const [customEventType, setCustomEventType] = useState("");
+
   useEffect(() => {
     if (!isPending && !session) {
       router.replace("/login");
@@ -136,11 +138,39 @@ export default function CreateEventPage() {
             >
               Event Type
             </label>
+
             <select
               id="eventType"
               name="eventType"
-              value={formData.eventType}
-              onChange={handleChange}
+              value={
+                [
+                  "Community Service",
+                  "Environment",
+                  "Education",
+                  "Health",
+                  "Fundraising",
+                ].includes(formData.eventType)
+                  ? formData.eventType
+                  : formData.eventType && formData.eventType !== "Other"
+                    ? "Custom"
+                    : formData.eventType
+              }
+              onChange={(e) => {
+                const value = e.target.value;
+
+                if (value === "Custom") {
+                  setFormData((previous) => ({
+                    ...previous,
+                    eventType: customEventType,
+                  }));
+                } else {
+                  setFormData((previous) => ({
+                    ...previous,
+                    eventType: value,
+                  }));
+                  setCustomEventType("");
+                }
+              }}
               required
               className="w-full rounded-lg border border-border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-[#6F9471]"
             >
@@ -150,8 +180,33 @@ export default function CreateEventPage() {
               <option value="Education">Education</option>
               <option value="Health">Health</option>
               <option value="Fundraising">Fundraising</option>
-              <option value="Other">Other</option>
+              <option value="Custom">Custom Type</option>
             </select>
+
+            {formData.eventType === "Custom" ||
+            ![
+              "",
+              "Community Service",
+              "Environment",
+              "Education",
+              "Health",
+              "Fundraising",
+            ].includes(formData.eventType) ? (
+              <input
+                type="text"
+                value={customEventType}
+                onChange={(e) => {
+                  setCustomEventType(e.target.value);
+                  setFormData((previous) => ({
+                    ...previous,
+                    eventType: e.target.value,
+                  }));
+                }}
+                placeholder="Enter your custom event type"
+                required
+                className="mt-3 w-full rounded-lg border border-border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-[#6F9471]"
+              />
+            ) : null}
           </div>
 
           <div>

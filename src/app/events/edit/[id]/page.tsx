@@ -20,6 +20,14 @@ const emptyForm: NewEvent = {
   eventDate: "",
 };
 
+const EVENT_TYPES = [
+  "Community Service",
+  "Environment",
+  "Education",
+  "Health",
+  "Fundraising",
+];
+
 function toLocalDateTime(value: string) {
   const date = new Date(value);
 
@@ -41,6 +49,8 @@ export default function EditEventPage() {
   const [originalData, setOriginalData] = useState<NewEvent | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [isCustomEventType, setIsCustomEventType] = useState(false);
 
   useEffect(() => {
     if (isPending) return;
@@ -71,6 +81,7 @@ export default function EditEventPage() {
         };
 
         setFormData(eventData);
+        setIsCustomEventType(!EVENT_TYPES.includes(event.eventType));
         setOriginalData(eventData);
       } catch (error) {
         toast.error(
@@ -203,22 +214,54 @@ export default function EditEventPage() {
             >
               Event Type
             </label>
+
             <select
               id="eventType"
-              name="eventType"
-              value={formData.eventType}
-              onChange={handleChange}
+              value={isCustomEventType ? "Custom" : formData.eventType}
+              onChange={(e) => {
+                const value = e.target.value;
+
+                if (value === "Custom") {
+                  setIsCustomEventType(true);
+                  setFormData((previous) => ({
+                    ...previous,
+                    eventType: "",
+                  }));
+                } else {
+                  setIsCustomEventType(false);
+                  setFormData((previous) => ({
+                    ...previous,
+                    eventType: value,
+                  }));
+                }
+              }}
               required
               className="w-full rounded-lg border border-border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-[#6F9471]"
             >
               <option value="">Select an event type</option>
-              <option value="Community Service">Community Service</option>
-              <option value="Environment">Environment</option>
-              <option value="Education">Education</option>
-              <option value="Health">Health</option>
-              <option value="Fundraising">Fundraising</option>
-              <option value="Other">Other</option>
+              {EVENT_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+              <option value="Custom">Custom Type</option>
             </select>
+
+            {isCustomEventType && (
+              <input
+                type="text"
+                value={formData.eventType}
+                onChange={(e) =>
+                  setFormData((previous) => ({
+                    ...previous,
+                    eventType: e.target.value,
+                  }))
+                }
+                placeholder="Enter your custom event type"
+                required
+                className="mt-3 w-full rounded-lg border border-border bg-background px-4 py-3 outline-none focus:ring-2 focus:ring-[#6F9471]"
+              />
+            )}
           </div>
 
           <div>
