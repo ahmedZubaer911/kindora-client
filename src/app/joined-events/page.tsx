@@ -17,7 +17,7 @@ export default function JoinedEventsPage() {
 
   useEffect(() => {
     if (!isPending && !session) {
-      router.replace("/login");
+      router.replace("/login?callbackUrl=/joined-events");
       return;
     }
 

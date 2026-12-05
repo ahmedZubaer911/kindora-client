@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -6,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
+import { FcGoogle } from "react-icons/fc";
+import { FaGithub } from "react-icons/fa";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -28,9 +29,17 @@ export default function RegisterPage() {
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    const params = new URLSearchParams(window.location.search);
+    const requestedUrl = params.get("callbackUrl");
+
+    const redirectTo =
+      requestedUrl?.startsWith("/") && !requestedUrl.startsWith("//")
+        ? requestedUrl
+        : "/";
+
     if (!validatePassword(password)) {
       toast.error(
-        "Password must contain 6 characters, uppercase, lowercase, and a number."
+        "Password must contain 6 characters, uppercase, lowercase, and a number.",
       );
       return;
     }
@@ -52,13 +61,48 @@ export default function RegisterPage() {
       }
 
       toast.success("Account created successfully!");
-      router.push("/");
+      router.push(redirectTo);
       router.refresh();
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleGoogleRegister = async () => {
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "http://localhost:3000/",
+      });
+
+      console.log("Google login response:", result);
+
+      if (result.error) {
+        console.error("Google login error:", result.error);
+        toast.error(result.error.message || "Google login failed.");
+      }
+    } catch (error) {
+      console.error("Google login exception:", error);
+      toast.error("Something went wrong with Google login.");
+    }
+  };
+
+  const handleGitHubRegister = async () => {
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "github",
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "GitHub login failed.");
+      }
+    } catch (error) {
+      console.error("GitHub login exception:", error);
+      toast.error("Something went wrong with GitHub login.");
     }
   };
 
@@ -84,7 +128,10 @@ export default function RegisterPage() {
 
         <form onSubmit={handleRegister} className="space-y-5">
           <div>
-            <label htmlFor="name" className="mb-2 block text-sm font-medium dark:text-[#e8eee8]">
+            <label
+              htmlFor="name"
+              className="mb-2 block text-sm font-medium dark:text-[#e8eee8]"
+            >
               Full Name
             </label>
             <input
@@ -100,7 +147,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="email" className="mb-2 block text-sm font-medium dark:text-[#e8eee8]">
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-medium dark:text-[#e8eee8]"
+            >
               Email Address
             </label>
             <input
@@ -116,8 +166,12 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="photoURL" className="mb-2 block text-sm font-medium dark:text-[#e8eee8]">
-              Profile Photo URL <span className="text-gray-400">(Optional)</span>
+            <label
+              htmlFor="photoURL"
+              className="mb-2 block text-sm font-medium dark:text-[#e8eee8]"
+            >
+              Profile Photo URL{" "}
+              <span className="text-gray-400">(Optional)</span>
             </label>
             <input
               id="photoURL"
@@ -131,7 +185,10 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className="mb-2 block text-sm font-medium dark:text-[#e8eee8]">
+            <label
+              htmlFor="password"
+              className="mb-2 block text-sm font-medium dark:text-[#e8eee8]"
+            >
               Password
             </label>
             <input
@@ -146,7 +203,8 @@ export default function RegisterPage() {
             />
 
             <p className="mt-2 text-xs leading-5 text-gray-500 dark:text-[#b0beb1]">
-              At least 6 characters, including uppercase, lowercase, and a number.
+              At least 6 characters, including uppercase, lowercase, and a
+              number.
             </p>
           </div>
 
@@ -162,12 +220,42 @@ export default function RegisterPage() {
         <p className="mt-6 text-center text-sm text-gray-500 dark:text-[#b0beb1]">
           Already have an account?{" "}
           <Link
-            href="/login"
+            href={
+              typeof window !== "undefined" &&
+              new URLSearchParams(window.location.search).get("callbackUrl")
+                ? `/login?callbackUrl=${encodeURIComponent(
+                    new URLSearchParams(window.location.search).get(
+                      "callbackUrl",
+                    )!,
+                  )}`
+                : "/login"
+            }
             className="font-semibold text-[#315c43] hover:underline dark:text-[#a5c5a5]"
           >
             Sign In
           </Link>
         </p>
+        <div className="mt-5 flex justify-center gap-4">
+          <button
+            type="button"
+            onClick={handleGoogleRegister}
+            aria-label="Continue with Google"
+            title="Continue with Google"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200 bg-white transition hover:bg-gray-50 dark:border-[#49604d] dark:bg-[#223328]"
+          >
+            <FcGoogle size={25} />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleGitHubRegister}
+            aria-label="Continue with GitHub"
+            title="Continue with GitHub"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-800 transition hover:bg-gray-50 dark:border-[#49604d] dark:bg-[#223328] dark:text-white dark:hover:bg-[#36503f]"
+          >
+            <FaGithub size={25} />
+          </button>
+        </div>
       </div>
     </section>
   );

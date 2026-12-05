@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
+import { FcGoogle } from "react-icons/fc";
+import { FaGithub } from "react-icons/fa";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -30,7 +32,15 @@ export default function LoginPage() {
       }
 
       toast.success("Welcome back!");
-      router.push("/");
+      const params = new URLSearchParams(window.location.search);
+      const callbackUrl = params.get("callbackUrl");
+
+      const redirectTo =
+        callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
+          ? callbackUrl
+          : "/";
+
+      router.push(redirectTo);
       router.refresh();
     } catch {
       toast.error("Something went wrong. Please try again.");
@@ -55,6 +65,22 @@ export default function LoginPage() {
     } catch (error) {
       console.error("Google login exception:", error);
       toast.error("Something went wrong with Google login.");
+    }
+  };
+
+  const handleGitHubLogin = async () => {
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "github",
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "GitHub login failed.");
+      }
+    } catch (error) {
+      console.error("GitHub login exception:", error);
+      toast.error("Something went wrong with GitHub login.");
     }
   };
 
@@ -132,14 +158,27 @@ export default function LoginPage() {
           <div className="h-px flex-1 bg-gray-200 dark:bg-[#49604d]" />
         </div>
 
-        <button
-          type="button"
-          onClick={handleGoogleLogin}
-          className="flex w-full items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-[#49604d] dark:bg-[#223328] dark:text-white dark:hover:bg-[#2b4032]"
-        >
-          <span className="text-lg font-bold">G</span>
-          Continue with Google
-        </button>
+        <div className="mt-5 flex justify-center gap-4">
+          <button
+            type="button"
+            onClick={handleGoogleLogin}
+            aria-label="Continue with Google"
+            title="Continue with Google"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200 bg-white transition hover:bg-gray-50 dark:border-[#49604d] dark:bg-[#223328]"
+          >
+            <FcGoogle size={25} />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleGitHubLogin}
+            aria-label="Continue with GitHub"
+            title="Continue with GitHub"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-800 transition hover:bg-gray-50 dark:border-[#49604d] dark:bg-[#223328] dark:text-white dark:hover:bg-[#437755] "
+          >
+            <FaGithub size={25} />
+          </button>
+        </div>
 
         <p className="mt-6 text-center text-sm text-gray-500 dark:text-[#b0beb1]">
           Don&apos;t have an account?{" "}

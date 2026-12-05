@@ -20,7 +20,7 @@ export default function ManageEventsPage() {
     if (isPending) return;
 
     if (!session) {
-      router.replace("/login");
+      router.replace("/login?callbackUrl=/manage-events");
       return;
     }
 

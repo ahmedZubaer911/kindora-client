@@ -16,7 +16,8 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!isPending && !session) {
-      router.replace("/login");
+      router.replace("/login?callbackUrl=/profile");
+      return;
     }
 
     if (session?.user) {
