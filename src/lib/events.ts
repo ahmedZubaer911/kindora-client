@@ -253,6 +253,9 @@ export async function getLatestEvents(): Promise<Event[]> {
 
   const result: EventsResponse = await response.json();
 
+  console.log("Latest events API response:", result);
+  console.log("Latest events count:", result.events?.length);
+
   if (!response.ok || !result.success) {
     throw new Error("Failed to fetch latest events.");
   }

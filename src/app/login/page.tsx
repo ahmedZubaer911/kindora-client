@@ -27,16 +27,25 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    console.log("LOGIN BUTTON CLICKED");
+
     const redirectTo = getRedirectTo();
 
     setIsLoading(true);
 
     try {
-      const { error } = await authClient.signIn.email({
+      console.log("Before Better Auth sign-in");
+      console.log("Auth client:", authClient);
+      const result = await authClient.signIn.email({
         email,
         password,
         callbackURL: redirectTo,
       });
+
+      console.log("SIGN-IN RESULT:", result);
+      console.log("SIGN-IN DATA:", JSON.stringify(result.data, null, 2));
+
+      const { error } = result;
 
       if (error) {
         toast.error(error.message || "Login failed. Please try again.");

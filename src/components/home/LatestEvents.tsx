@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -12,10 +11,11 @@ export default function LatestEvents() {
 
   useEffect(() => {
     getLatestEvents()
-      .then(setEvents)
-      .catch((error) => {
-        console.error("Failed to load latest events:", error);
+      .then((data) => {
+        console.log("Events received by component:", data);
+        setEvents(data);
       })
+      .catch((error) => console.error("Failed to load latest events:", error))
       .finally(() => setLoading(false));
   }, []);
 
@@ -78,9 +78,7 @@ export default function LatestEvents() {
                   </h3>
 
                   <div className="mt-4 space-y-2 text-sm text-[#68766c] dark:text-[#a6b8a8]">
-                    <p>
-                      📅 {new Date(event.eventDate).toLocaleDateString()}
-                    </p>
+                    <p>📅 {new Date(event.eventDate).toLocaleDateString()}</p>
                     <p>📍 {event.location}</p>
                   </div>
 
