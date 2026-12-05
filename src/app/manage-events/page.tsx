@@ -28,7 +28,6 @@ export default function ManageEventsPage() {
       try {
         const data = await getMyEvents();
 
-        console.log("MY EVENTS RESPONSE:", data);
         setEvents(data);
       } catch (error) {
         toast.error(

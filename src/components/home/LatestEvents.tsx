@@ -12,7 +12,6 @@ export default function LatestEvents() {
   useEffect(() => {
     getLatestEvents()
       .then((data) => {
-        console.log("Events received by component:", data);
         setEvents(data);
       })
       .catch((error) => console.error("Failed to load latest events:", error))

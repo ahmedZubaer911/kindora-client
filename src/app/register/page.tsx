@@ -81,8 +81,6 @@ export default function RegisterPage() {
         callbackURL: getRedirectTo(),
       });
 
-      console.log("Google login response:", result);
-
       if (result.error) {
         console.error("Google login error:", result.error);
         toast.error(result.error.message || "Google login failed.");
