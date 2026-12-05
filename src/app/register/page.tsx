@@ -17,6 +17,15 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const getRedirectTo = () => {
+    const params = new URLSearchParams(window.location.search);
+    const callbackUrl = params.get("callbackUrl");
+
+    return callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
+      ? callbackUrl
+      : "/";
+  };
+
   const validatePassword = (value: string) => {
     return (
       value.length >= 6 &&
@@ -29,13 +38,7 @@ export default function RegisterPage() {
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const params = new URLSearchParams(window.location.search);
-    const requestedUrl = params.get("callbackUrl");
-
-    const redirectTo =
-      requestedUrl?.startsWith("/") && !requestedUrl.startsWith("//")
-        ? requestedUrl
-        : "/";
+    const redirectTo = getRedirectTo();
 
     if (!validatePassword(password)) {
       toast.error(
@@ -52,7 +55,7 @@ export default function RegisterPage() {
         email,
         password,
         image: photoURL || undefined,
-        callbackURL: "/",
+        callbackURL: redirectTo,
       });
 
       if (error) {
@@ -75,7 +78,7 @@ export default function RegisterPage() {
     try {
       const result = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "http://localhost:3000/",
+        callbackURL: getRedirectTo(),
       });
 
       console.log("Google login response:", result);
@@ -94,7 +97,7 @@ export default function RegisterPage() {
     try {
       const { error } = await authClient.signIn.social({
         provider: "github",
-        callbackURL: "/",
+        callbackURL: getRedirectTo(),
       });
 
       if (error) {
