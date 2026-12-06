@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kindora – Social Development Events Platform
 
-## Getting Started
+**Kindora** is a community-driven social development platform that brings people together to organize, discover, and participate in meaningful community service events. Users can create events, connect with other volunteers, and contribute to making their communities better.
 
-First, run the development server:
+🌐 **Live Website:** https://kindora-client-chi.vercel.app/
+
+## ✨ Key Features
+
+- **User Authentication:** Secure email and password registration and login using Better Auth.
+- **Event Discovery:** Browse upcoming community events with detailed information.
+- **Create Events:** Authenticated users can organize events by providing descriptions, categories, locations, images, and schedules.
+- **Event Management:** Event creators can update and delete their own events.
+- **Join Events:** Logged-in users can participate in events organized by other community members.
+- **Joined Events:** View and keep track of events you have joined.
+- **User Profile:** Access your account information through the navigation bar.
+- **Responsive Design:** Optimized layouts for mobile, tablet, and desktop devices.
+- **Dark and Light Themes:** Switch between themes for a comfortable browsing experience.
+- **Community Highlights:** Explore recent events, community statistics, and inspirational imagery.
+
+## 🛠️ Technologies Used
+
+**Frontend**
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Lucide React
+- React Icons
+
+**Authentication & UI**
+- Better Auth
+- Next Themes
+- Sonner (Toast Notifications)
+
+**Deployment**
+- Vercel
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ahmedZubaer911/kindora-client.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd kindora-client
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+BACKEND_URL=http://localhost:8000
+NEXT_PUBLIC_API_URL=http://localhost:3000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
+```
+
+The frontend uses a Next.js API proxy to communicate with the backend.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📜 Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the production application |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## 🔗 Related Repository
 
-To learn more about Next.js, take a look at the following resources:
+**Backend Repository:** https://github.com/ahmedZubaer911/kindora-server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 👨‍💻 Project Information
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Developed as part of the **Programming Hero Batch 14 – Assignment 08**.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Kindora aims to encourage community participation and make organizing social development activities easier and more accessible.
